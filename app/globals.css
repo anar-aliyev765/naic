@@ -16,6 +16,13 @@
     -webkit-text-fill-color: transparent;
   }
 
+  .intro h3 span {
+    background: -webkit-linear-gradient(left, #696DD4, #E498FF, #FFBBAC);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
   p {
     @apply text-neutral-300
   }
