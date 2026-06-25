@@ -1,36 +1,66 @@
 'use client';
 
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
 const Hero = () => {
 
+    const [isMuted, setIsMuted] = useState(false);
+    const [isPaused, setIsPaused] = useState(false);
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    useEffect(() => {
+        if(!videoRef.current) return;
+
+        if(isPaused) {
+            videoRef.current.pause();
+        } else {
+            videoRef.current.play();
+        }
+    }, [isPaused]);
+
+    useEffect(() => {
+        if(!videoRef.current) return;
+
+        videoRef.current.muted = isMuted;
+    }, [isMuted]);
+
     return (
         <section className="relative bg-gray-600 h-137.25 w-full rounded-2xl overflow-hidden">
-            <div className="absolute w-full h-full bg-black/20 flex py-4">
-                <div className="place-self-center justify-self-center">
-                    <p>Gələcəyin texnologiyasını daha yaxın edirik!</p>
-                    <div>
+            <div className="absolute w-full h-full bg-linear-to-b from-black/0 to-black flex justify-center items-center py-4">
+                <div className="text-center space-y-8">
+                    <h2 className="text-[30px] font-semibold leading-12">Gələcəyin texnologiyasını daha yaxın edirik!</h2>
+                    <button className="bg-[#EEEEEE]/28 text-white rounded-2xl px-6 py-4 font-semibold">
                         Biz kimik?
-                    </div>
+                    </button>
                 </div>
 
-                <div className="self-end flex justify-between gap-2">
+                <div className="absolute bottom-5 right-5 flex justify-between gap-2">
                     <Image
-                        src="ui/pause.svg"
+                        src={isPaused ? "ui/play.svg" : "ui/pause.svg"}
                         alt="Pause the video"
-                        width={44}
-                        height={44}
+                        width={42}
+                        height={42}
+                        onClick={() => setIsPaused(prevState => !prevState)}
                     />
 
                     <Image
-                        src='ui/unmute.svg'
+                        src={isMuted ? "ui/unmute.svg" : "ui/mute.svg"}
                         alt="Mute the video"
-                        width={44}
-                        height={44}
+                        width={42}
+                        height={42}
+                        onClick={() => setIsMuted(prevState => !prevState)}
                     />
                 </div>
             </div>
-            <video src="/final1.mp4" className="object-cover h-full" autoPlay muted loop></video>
+            <video
+                ref={videoRef}
+                src="/final1.mp4"
+                className="object-cover h-full"
+                autoPlay={isPaused}
+                muted={isMuted}
+                loop
+            />
         </section>
     )
 }
