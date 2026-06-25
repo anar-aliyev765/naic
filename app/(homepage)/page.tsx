@@ -4,6 +4,7 @@ import Details from "./components/Details";
 import Intro from "./components/Intro";
 import Projects from "./components/Projects";
 import Bloq from "./components/Blog/Blog";
+import ApplicationForm from "./components/ApplicationForm/ApplicationForm";
 
 const Home = () => {
   return (
@@ -14,6 +15,7 @@ const Home = () => {
       <Intro />
       <Projects />
       <Bloq />
+      <ApplicationForm />
     </main>
   )
 }
