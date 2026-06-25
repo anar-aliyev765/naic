@@ -1,52 +1,15 @@
 "use client";
 
-import { InputProps } from '@/types/Input.type';
 import Input from '@/components/ui/Input';
 import TextArea from '@/components/ui/TextArea';
 import Image from 'next/image';
+import { inputsArr } from '@/data/personalInfoInputs';
 import { useForm } from 'react-hook-form';
 
 interface PersonalInfoProps {
   onNext: () => void;
   onBack: () => void;
 }
-
-const iconsFolder = "/assets/icons/";
-
-const inputsArr: InputProps[] = [
-  {
-    name: "fullName",
-    type: "text",
-    placeholder: "Ad Soyad",
-    errorMsg: "Yalnis text formati",
-    iconPath: iconsFolder.concat("/user.svg"),
-    iconAlt: ""
-  },
-  {
-    name: "email", 
-    type: "email",
-    placeholder: "Mail",
-    errorMsg: "Yalnis mail formati",
-    iconPath: iconsFolder.concat("/sms.svg"),
-    iconAlt: ""
-  },
-  {
-    name: "phone",
-    type: "tel",
-    placeholder: "Phone",
-    errorMsg: "Yalnis phone formati",
-    iconPath: iconsFolder.concat("/call-calling.svg"),
-    iconAlt: ""
-  },
-  {
-    name: "file",
-    type: "file",
-    placeholder: "Ad Soyad",
-    errorMsg: "Yalnis file formati",
-    iconPath: iconsFolder.concat("/document-upload.svg"),
-    iconAlt: ""
-  } 
-];
 
 const PersonalInfo = ({ onNext, onBack }: PersonalInfoProps) => {
 
