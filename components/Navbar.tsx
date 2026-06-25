@@ -1,61 +1,72 @@
 'use client';
 
-import Image from "next/image";
-import Link from "next/link";
-import menuList from "@/data/menuList.json";
-import { Fragment, useState } from "react";
+import Image from 'next/image';
+import Link from 'next/link';
+import { Fragment, useState } from 'react';
+import menuList from '@/data/menuList.json';
 
 const Navbar = () => {
+  const [isMenuClicked, setIsMenuClicked] = useState(false);
 
-    const [isMenuClicked, setIsMenuClicked] = useState(false);
+  return (
+    <header className="relative w-full bg-black px-6 py-5">
+      {/* Top Bar */}
+      <div className="flex items-center justify-between">
+        <Image
+          src="/naicLogo.svg"
+          alt="National Artificial Intelligence Center"
+          width={57}
+          height={44}
+          priority
+        />
 
-    return (
-        <header className='w-full relative'>
-            <div className="flex justify-between items-center">
-                {/* NAIC Logo */}
-                <Image
-                    src="/naicLogo.svg"
-                    alt="National Artificial Intelligence Center"
-                    width={57.4}
-                    height={44}
-                />
+          <Image
+            src={isMenuClicked ? '/ui/close.svg' : '/ui/menu.svg'}
+            alt={isMenuClicked ? 'Close menu' : 'Open menu'}
+            width={24}
+            height={24}
+            onClick={() => setIsMenuClicked(!isMenuClicked)}
+          />
+      </div>
 
-                {/* Mobile Navbar */}
-                {isMenuClicked ? 
-                    <Image
-                        src="ui/close.svg"
-                        alt="X Icon to close menu"
-                        width={44}
-                        height={44}
-                        onClick={() => setIsMenuClicked(false)}
-                    /> :
-                    <Image
-                        src="ui/menu.svg"
-                        alt="Menu Icon"
-                        width={44}
-                        height={44}
-                        onClick={() => setIsMenuClicked(true)}
-                    />
-                }
+      {/* Mobile Menu */}
+      {isMenuClicked && (
+        <nav className="asbolute left-0 top-full z-50 min-h-screen w-full overflow-hidden bg-black px-1.5 pt-8">
+            {/* Purple Glow Effects */}
+            <div className="pointer-events-none absolute inset-0">
+                <div className="absolute -left-64 top-20 h-72 w-72 rounded-full bg-linear-to-r from-[#5B61FF] via-[#FF96D5] to-[#D77E6B] blur-3xl" />
+                <div className="absolute -right-64 bottom-32 h-72 w-72 rounded-full bg-linear-to-r from-[#5B61FF] via-[#FF96D5] to-[#D77E6B] blur-3xl" />
             </div>
-            {isMenuClicked &&
-            <nav className="absolute w-full mt-5 z-10">
-                <ul className="menu-list space-y-5 text-2xl">
-                    {menuList.map((menu) => (
-                        <Fragment key={menu.title}>
-                            <li>
-                                <Link href={menu.href}>{menu.title}</Link>
-                                <Image src="ui/arrow-right.svg" alt="Arrow right" width={24} height={24} />
-                            </li>
-                            <hr />
-                        </Fragment>
-                        )
-                    )}
-                </ul>
-            </nav>
-            }
-        </header>
-    )
-}
 
-export default Navbar
+            {/* Menu Items */}
+            <ul className="relative z-10">
+                {menuList.map((menu) => (
+                <Fragment key={menu.title}>
+                    <li className="flex items-center justify-between py-6">
+                    <Link
+                        href={menu.href}
+                        className="text-[2rem] font-semibold text-white transition-opacity hover:opacity-80"
+                        onClick={() => setIsMenuClicked(false)}
+                    >
+                        {menu.title}
+                    </Link>
+
+                    <Image
+                        src="/ui/arrow-right.svg"
+                        alt="Arrow right"
+                        width={24}
+                        height={24}
+                    />
+                    </li>
+
+                    <hr className="border-white/10" />
+                </Fragment>
+                ))}
+            </ul>
+            </nav>
+        )}
+    </header>
+  );
+};
+
+export default Navbar;
