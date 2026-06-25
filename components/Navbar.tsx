@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import menuList from "@/data/menuList.json";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 const Navbar = () => {
 
@@ -39,16 +39,16 @@ const Navbar = () => {
                 }
             </div>
             {isMenuClicked &&
-            <nav className="absolute w-full mt-5">
+            <nav className="absolute w-full mt-5 z-10">
                 <ul className="menu-list space-y-5 text-2xl">
                     {menuList.map((menu) => (
-                        <>
-                            <li key={menu.title}>
+                        <Fragment key={menu.title}>
+                            <li>
                                 <Link href={menu.href}>{menu.title}</Link>
                                 <Image src="/arrow-right.svg" alt="Arrow right" width={24} height={24} />
                             </li>
                             <hr />
-                        </>
+                        </Fragment>
                         )
                     )}
                 </ul>
