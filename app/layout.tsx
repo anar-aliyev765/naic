@@ -2,6 +2,8 @@ import Navbar from "../components/Navbar";
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import Subscibe from "@/components/Subscibe";
+import Footer from "@/components/Footer";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -26,11 +28,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.className} h-full antialiased`}
+      className={`${poppins.className} h-full antialiased text-[12px]`}
     >
-      <body className="min-h-full w-full flex flex-col">
+      <body className="min-h-full w-full">
         <Navbar />
         {children}
+        <Subscibe />
+        <Footer />
       </body>
     </html>
   );
