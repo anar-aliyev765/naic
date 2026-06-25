@@ -4,6 +4,7 @@ import { InputProps } from '@/types/Input.type';
 import Input from '@/components/ui/Input';
 import TextArea from '@/components/ui/TextArea';
 import Image from 'next/image';
+import { useForm } from 'react-hook-form';
 
 interface PersonalInfoProps {
   onNext: () => void;
@@ -14,6 +15,7 @@ const iconsFolder = "/assets/icons/";
 
 const inputsArr: InputProps[] = [
   {
+    name: "fullName",
     type: "text",
     placeholder: "Ad Soyad",
     errorMsg: "Yalnis text formati",
@@ -21,37 +23,41 @@ const inputsArr: InputProps[] = [
     iconAlt: ""
   },
   {
+    name: "email", 
     type: "email",
     placeholder: "Mail",
-    errorMsg: "Yalnis text formati",
+    errorMsg: "Yalnis mail formati",
     iconPath: iconsFolder.concat("/sms.svg"),
     iconAlt: ""
   },
   {
-    type: "phone",
+    name: "phone",
+    type: "tel",
     placeholder: "Phone",
-    errorMsg: "Yalnis text formati",
+    errorMsg: "Yalnis phone formati",
     iconPath: iconsFolder.concat("/call-calling.svg"),
     iconAlt: ""
   },
   {
+    name: "file",
     type: "file",
     placeholder: "Ad Soyad",
-    errorMsg: "Yalnis text formati",
+    errorMsg: "Yalnis file formati",
     iconPath: iconsFolder.concat("/document-upload.svg"),
     iconAlt: ""
   } 
 ];
 
 const PersonalInfo = ({ onNext, onBack }: PersonalInfoProps) => {
-  const handleSubmit = (e: React.SubmitEvent) => {
-    e.preventDefault();
-    // Validate your personal details inputs here if needed
-    onNext();
-  };
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors } 
+  } = useForm();
 
   return (
-    <form onSubmit={handleSubmit} className='p-8'>
+    <form onSubmit={handleSubmit(onNext)} className='p-8'>
       <div className="space-y-2 mb-6">
         <p className="text-sm text-neutral-400">Adım 2</p>
         <h6 className="font-bold text-[20px]">Şəxsi məlumatlar</h6>
@@ -59,13 +65,23 @@ const PersonalInfo = ({ onNext, onBack }: PersonalInfoProps) => {
       
       <div className='grid gap-6 lg:grid-cols-2'>
         {inputsArr.map((input) => (
-          <Input
+          <div
             key={input.iconPath}
-            type={input.type}
-            placeholder={input.placeholder}
-            iconPath={input.iconPath}
-            iconAlt={input.iconAlt}
-          />
+          >
+            <Input
+              type={input.type}
+              placeholder={input.placeholder}
+              iconPath={input.iconPath}
+              iconAlt={input.iconAlt}
+              {...register(input.name, {
+                required: {
+                  value: true,
+                  message: input.errorMsg
+                }
+              })}
+            />
+            <p className="error-msg mt-3">{errors && errors[input.type]?.message?.toString()}</p>
+          </div>
         ))}
         <TextArea />
       </div>
