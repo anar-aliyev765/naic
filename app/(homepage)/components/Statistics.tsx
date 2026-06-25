@@ -21,8 +21,8 @@ const Statistics = () => {
     return (
         <section className='my-20 grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] grid-rows-none gap-4'>
             {statisticsData.map((data) => (
-                <div className="flex justify-center items-center flex-col gap-2" key={data.title}>
-                    <h3 className='text-4xl font-bold'>{data.total}</h3>
+                <div className="flex justify-center items-center flex-col p-6 text-center" key={data.title}>
+                    <h3 className='text-[30px] font-bold'>{data.total}</h3>
                     <p>{data.title}</p>
                 </div>
             ))}
