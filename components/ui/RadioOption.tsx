@@ -1,19 +1,16 @@
 import Image from "next/image";
 import type { RadioOptionProps } from "@/types/RadioOption.type";
 
-const RadioOption = ({ purpose, value, checked, onChange }: RadioOptionProps) => {
+const RadioOption = ({ purpose, value, register }: RadioOptionProps) => {
   return (
-    <div className={`w-full lg:max-w-126 min-w-100 p-0.5 flex justify-center items-center rounded-[20px] ${
-      checked ? "bg-linear-to-r from-[#696DD4] via-[#E498FF] to-[#FFBBAC]" : ""
-    }`}>
+    <div className="w-full lg:max-w-126 min-w-100 p-0.5 flex justify-center items-center rounded-[20px]
+      has-checked:bg-linear-to-r has-checked:from-[#696DD4] has-checked:via-[#E498FF] has-checked:to-[#FFBBAC]">
       <div className="bg-[#1F1F1F] text-white p-5 pr-8 flex gap-5 items-center rounded-[19px] w-full">
         <label className="flex items-center cursor-pointer relative select-none">
           <input 
             type="radio" 
-            name="purpose"
             value={value}
-            checked={checked}
-            onChange={() => onChange(value)}
+            {...register}
             className="peer absolute opacity-0 w-0 h-0 cursor-pointer" 
           />
 

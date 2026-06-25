@@ -1,6 +1,7 @@
+import { UseFormRegisterReturn } from "react-hook-form";
+
 export interface RadioOptionProps {
     purpose: string,
     value: string,
-    checked: boolean,
-    onChange: (value: string) => void
+    register: UseFormRegisterReturn<"purpose">
 }
