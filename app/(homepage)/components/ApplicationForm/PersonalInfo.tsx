@@ -10,33 +10,35 @@ interface PersonalInfoProps {
   onBack: () => void;
 }
 
+const iconsFolder = "/assets/icons/";
+
 const inputsArr: InputProps[] = [
   {
     type: "text",
     placeholder: "Ad Soyad",
     errorMsg: "Yalnis text formati",
-    iconPath: "/ui/user.svg",
+    iconPath: iconsFolder.concat("/user.svg"),
     iconAlt: ""
   },
   {
     type: "email",
     placeholder: "Mail",
     errorMsg: "Yalnis text formati",
-    iconPath: "/ui/sms.svg",
+    iconPath: iconsFolder.concat("/sms.svg"),
     iconAlt: ""
   },
   {
     type: "phone",
     placeholder: "Phone",
     errorMsg: "Yalnis text formati",
-    iconPath: "/ui/call-calling.svg",
+    iconPath: iconsFolder.concat("/call-calling.svg"),
     iconAlt: ""
   },
   {
     type: "file",
     placeholder: "Ad Soyad",
     errorMsg: "Yalnis text formati",
-    iconPath: "/ui/document-upload.svg",
+    iconPath: iconsFolder.concat("/document-upload.svg"),
     iconAlt: ""
   } 
 ];
