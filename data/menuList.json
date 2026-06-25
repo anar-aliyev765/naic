@@ -1,0 +1,30 @@
+[
+    {
+        "title": "Home",
+        "href": "/"
+    },
+    {
+        "title": "Haqqimizda",
+        "href": "/haqqimizda"
+    },
+    {
+        "title": "Bloqlar",
+        "href": "/bloqlar"
+    },
+    {
+        "title": "Layiheler",
+        "href": "/layiheler"
+    },
+    {
+        "title": "Karyera",
+        "href": "/karyera"
+    },
+    {
+        "title": "Vakansiyalar",
+        "href": "/vakansiyalar"
+    },
+    {
+        "title": "Tedbirler",
+        "href": "/tedbirler"
+    }   
+]
