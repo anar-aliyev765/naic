@@ -15,7 +15,7 @@ const RadioOptionArr: Omit<RadioOptionProps, "checked" | "onChange">[] = [
 const Purpose = ({ onNext }: { onNext: () => void }) => {
   const [purposeOfApplication, setPurposeOfApplication] = useState<string>("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
     
     if (!purposeOfApplication) {

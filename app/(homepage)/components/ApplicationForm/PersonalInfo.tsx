@@ -42,7 +42,7 @@ const inputsArr: InputProps[] = [
 ];
 
 const PersonalInfo = ({ onNext, onBack }: PersonalInfoProps) => {
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
     // Validate your personal details inputs here if needed
     onNext();
