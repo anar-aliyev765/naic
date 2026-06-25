@@ -19,7 +19,7 @@ const RadioOption = ({ purpose, value, checked, onChange }: RadioOptionProps) =>
 
           <span className="w-10 h-10 rounded-full bg-transparent border-7 border-neutral-600 flex items-center justify-center transition-all duration-200 peer-checked:border-[#696DD4] peer-checked:bg-[#696DD4] [&_img]:hidden peer-checked:[&_img]:block">
             <Image
-              src="/ui/round-check.svg"
+              src="/assets/icons/round-check.svg"
               alt="Checked"
               width={24}
               height={24}

@@ -26,7 +26,7 @@ const ApplicationForm = () => {
         {currentStep === 3 && (
           <div className="p-8 text-white text-center space-y-9 flex flex-col items-center">
             <Image
-              src="/ui/successIcon.png"
+              src="/assets/icons/images/shared/successIcon.png"
               alt=""
               width={124}
               height={124}

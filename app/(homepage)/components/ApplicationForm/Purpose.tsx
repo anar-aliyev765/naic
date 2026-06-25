@@ -51,7 +51,12 @@ const Purpose = ({ onNext }: { onNext: () => void }) => {
           className="mt-10 self-start application-form-button"
         >
           Növbəti
-          <Image src="/ui/arrow.svg" alt="" width={13} height={11} />
+          <Image
+            src="/assets/icons/arrow.svg"
+            alt=""
+            width={13}
+            height={11}
+          />
         </button>
       </form>
     </div>

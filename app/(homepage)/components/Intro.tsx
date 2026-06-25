@@ -9,7 +9,7 @@ const Intro = () => {
       <h3 className="text-[40px] font-semibold"><span>Biz</span> kimik?</h3>
 
       <Image
-        src="/Home/Intro/IntroImage.png"
+        src="/assets/images/Home/Intro/IntroImage.png"
         alt=""
         width={373}
         height={313}

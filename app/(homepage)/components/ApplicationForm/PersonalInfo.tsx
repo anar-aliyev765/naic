@@ -82,7 +82,12 @@ const PersonalInfo = ({ onNext, onBack }: PersonalInfoProps) => {
           className='application-form-button'
         >
           Müraciət et
-          <Image src="/ui/arrow.svg" alt="" width={13} height={11} />
+          <Image
+            src="/assets/icons/arrow.svg"
+            alt=""
+            width={13}
+            height={11}
+          />
         </button>
       </div>
     </form>

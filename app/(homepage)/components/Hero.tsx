@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+const iconsPath = '/assets/icons/'
+
 const Hero = () => {
 
     const [isMuted, setIsMuted] = useState(false);
@@ -37,7 +39,7 @@ const Hero = () => {
 
                 <div className="absolute bottom-5 right-5 flex justify-between gap-2">
                     <Image
-                        src={isPaused ? "ui/play.svg" : "ui/pause.svg"}
+                        src={isPaused ? iconsPath.concat("play.svg") : iconsPath.concat("pause.svg")}
                         alt="Pause the video"
                         width={42}
                         height={42}
@@ -45,7 +47,7 @@ const Hero = () => {
                     />
 
                     <Image
-                        src={isMuted ? "ui/unmute.svg" : "ui/mute.svg"}
+                        src={isMuted ? iconsPath.concat("unmute.svg") : iconsPath.concat("mute.svg")}
                         alt="Mute the video"
                         width={42}
                         height={42}
@@ -55,7 +57,7 @@ const Hero = () => {
             </div>
             <video
                 ref={videoRef}
-                src="/final1.mp4"
+                src="/assets/videos/Home/final1.mp4"
                 className="object-cover h-full"
                 autoPlay={isPaused}
                 muted={isMuted}

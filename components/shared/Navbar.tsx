@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { Fragment, useState } from 'react';
 import menuList from '@/data/menuList.json';
 
+const iconsPath = 'assets/icons/';
+
 const Navbar = () => {
   const [isMenuClicked, setIsMenuClicked] = useState(false);
 
@@ -13,15 +15,15 @@ const Navbar = () => {
         {/* Top Bar */}
         <div className="flex items-center justify-between">
             <Image
-            src="/naicLogo.svg"
-            alt="National Artificial Intelligence Center"
-            width={57}
-            height={44}
-            priority
+                src="/assets/logos/naicLogo.svg"
+                alt="National Artificial Intelligence Center Logo"
+                width={57}
+                height={44}
+                priority
             />
 
             <Image
-                src={isMenuClicked ? '/ui/close.svg' : '/ui/menu.svg'}
+                src={isMenuClicked ? iconsPath.concat('close.svg') : iconsPath.concat('menu.svg')}
                 alt={isMenuClicked ? 'Close menu' : 'Open menu'}
                 width={44}
                 height={44}
@@ -43,20 +45,20 @@ const Navbar = () => {
                     {menuList.map((menu) => (
                     <Fragment key={menu.title}>
                         <li className="flex items-center justify-between py-6">
-                        <Link
-                            href={menu.href}
-                            className="text-[2rem] font-semibold text-white transition-opacity hover:opacity-80"
-                            onClick={() => setIsMenuClicked(false)}
-                        >
-                            {menu.title}
-                        </Link>
+                            <Link
+                                href={menu.href}
+                                className="text-[2rem] font-semibold text-white transition-opacity hover:opacity-80"
+                                onClick={() => setIsMenuClicked(false)}
+                            >
+                                {menu.title}
+                            </Link>
 
-                        <Image
-                            src="/ui/arrow-right.svg"
-                            alt="Arrow right"
-                            width={24}
-                            height={24}
-                        />
+                            <Image
+                                src={iconsPath.concat('arrow-right.svg')}
+                                alt="Arrow right"
+                                width={24}
+                                height={24}
+                            />
                         </li>
 
                         <hr className="border-white/10" />

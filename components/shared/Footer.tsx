@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const socialMediaIconsFolder = "/assets/"
+const socialMediaIconsFolder = "/assets/icons/";
 
 const socialMedias = [
     {
@@ -31,7 +31,7 @@ const Footer = () => {
 
             <div className="flex items-center gap-4">
                 <Image
-                    src="/naicLogo.svg"
+                    src="/assets/logos/naicLogo.svg"
                     alt="National Artificial Intelligence Center"
                     width={57.4}
                     height={44}
