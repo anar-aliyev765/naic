@@ -2,8 +2,10 @@ import Image from "next/image";
 
 const Details = () => {
     return (
-        <section id="details" className="my-10 flex flex-col justify-center items-center gap-6">
-            <h3 className="text-3xl">Azərbaycanda Süni İntellekt sahəsində innovativ işlər görürük.</h3>
+        <section id="details" className="relative my-10 flex flex-col justify-center items-center gap-6">
+            <h3 className="text-[24px] font-semibold">Azərbaycanda <span>Süni İntellekt</span> sahəsində innovativ həllər yaradarıq.</h3>
+
+            <div className="absolute top-10 right-10 bg-linear-to-tr from-[#FFBBAC] via-[#E498FF] to-[#696DD4] rotate-[-23.42] h-36 w-36 rounded-full blur-3xl"></div>
 
             <div>
                 <h4>Süni İntellekt tətqiqatları</h4>
