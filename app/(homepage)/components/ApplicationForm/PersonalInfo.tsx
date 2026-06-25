@@ -16,7 +16,7 @@ const PersonalInfo = ({ onNext, onBack }: PersonalInfoProps) => {
   const {
     register,
     handleSubmit,
-    formState: { errors } 
+    formState: { errors }
   } = useForm();
 
   return (
@@ -43,7 +43,7 @@ const PersonalInfo = ({ onNext, onBack }: PersonalInfoProps) => {
                 }
               })}
             />
-            <p className="error-msg mt-3">{errors && errors[input.type]?.message?.toString()}</p>
+            <p className="error-msg mt-3">{errors && errors[input.name]?.message?.toString()}</p>
           </div>
         ))}
         <TextArea />
