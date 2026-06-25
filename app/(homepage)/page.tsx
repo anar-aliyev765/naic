@@ -3,7 +3,7 @@ import Statistics from "./components/Statistics";
 import Details from "./components/Details";
 import Intro from "./components/Intro";
 import Projects from "./components/Projects";
-import Bloq from "./components/Blog";
+import Bloq from "./components/Blog/Blog";
 
 const Home = () => {
   return (
