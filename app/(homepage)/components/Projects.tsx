@@ -14,8 +14,11 @@ const projectImagesPath = [
 
 const Projects = () => {
     return (
-        <section className="space-y-5">
-            <h3 className='text-[40px]'>Əsas layihələr</h3>
+        <section className="projects relative space-y-5">
+            <div className="absolute top-3 left-50 bg-linear-to-tr from-[#FFBBAC] via-[#E498FF] to-[#696DD4] rotate-[-23.42] h-36 w-36 rounded-full blur-3xl"></div>
+
+
+            <h3 className='text-[40px] font-bold'>Əsas <span>layihələr</span></h3>
             <p>Azərbaycan Süni İntellekt Laboratoriyası olaraq həyata keçirilən bütün layihələr süni intellekt texnologiyalarına əsaslanır. Layihələrin məqsədi istifadəçilərin işlərini daha asan, effektiv və əlçatan hala gətirməkdir.</p>
 
             <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4">
