@@ -23,14 +23,14 @@ const Navbar = () => {
                 {/* Mobile Navbar */}
                 {isMenuClicked ? 
                     <Image
-                        src="/close.svg"
+                        src="ui/close.svg"
                         alt="X Icon to close menu"
                         width={44}
                         height={44}
                         onClick={() => setIsMenuClicked(false)}
                     /> :
                     <Image
-                        src="/menu.svg"
+                        src="ui/menu.svg"
                         alt="Menu Icon"
                         width={44}
                         height={44}
@@ -45,7 +45,7 @@ const Navbar = () => {
                         <Fragment key={menu.title}>
                             <li>
                                 <Link href={menu.href}>{menu.title}</Link>
-                                <Image src="/arrow-right.svg" alt="Arrow right" width={24} height={24} />
+                                <Image src="ui/arrow-right.svg" alt="Arrow right" width={24} height={24} />
                             </li>
                             <hr />
                         </Fragment>
