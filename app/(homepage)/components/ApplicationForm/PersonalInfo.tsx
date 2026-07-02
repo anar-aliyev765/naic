@@ -5,11 +5,16 @@ import TextArea from '@/components/ui/TextArea';
 import Image from 'next/image';
 import { inputsArr } from '@/data/personalInfoInputs';
 import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { schema } from '@/models/PersonalInfoInput.schema';
+import z from 'zod';
 
 interface PersonalInfoProps {
   onNext: () => void;
   onBack: () => void;
 }
+
+type FormValues = z.infer<typeof schema>
 
 const PersonalInfo = ({ onNext, onBack }: PersonalInfoProps) => {
 
@@ -17,7 +22,9 @@ const PersonalInfo = ({ onNext, onBack }: PersonalInfoProps) => {
     register,
     handleSubmit,
     formState: { errors }
-  } = useForm();
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema)
+  });
 
   return (
     <form onSubmit={handleSubmit(onNext)} className='p-8'>
@@ -36,14 +43,14 @@ const PersonalInfo = ({ onNext, onBack }: PersonalInfoProps) => {
               placeholder={input.placeholder}
               iconPath={input.iconPath}
               iconAlt={input.iconAlt}
-              {...register(input.name, {
+              {...register(input.name as keyof FormValues, {
                 required: {
                   value: true,
                   message: input.errorMsg
                 }
               })}
             />
-            <p className="error-msg mt-3">{errors && errors[input.name]?.message?.toString()}</p>
+            <p className="error-msg mt-3">{errors && errors[input.name as keyof FormValues]?.message?.toString()}</p>
           </div>
         ))}
         <TextArea />
